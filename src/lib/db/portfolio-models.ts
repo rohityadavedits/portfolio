@@ -10,6 +10,16 @@ export const imageKitAssetSchema = z.strictObject({
   url: httpsUrl,
 });
 
+export const cloudinaryVideoAssetSchema = z.strictObject({
+  provider: z.literal("cloudinary"),
+  assetId: text,
+  publicId: z.string().regex(/^rohit-portfolio\/videos\/[a-z0-9-]+$/),
+  url: httpsUrl,
+  original: imageKitAssetSchema.optional(),
+});
+
+const videoAssetSchema = z.union([imageKitAssetSchema, cloudinaryVideoAssetSchema]);
+
 const bundledAssetSchema = z.strictObject({
   source: z.literal("local"),
   url: z.string().regex(/^\/(?:images\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:jpe?g|png|svg|webp)|rohit-yadav-resume\.pdf)$/i),
@@ -106,7 +116,7 @@ export const portfolioProjectSchema = z.strictObject({
   contribution: text.optional(),
   media: z.discriminatedUnion("type", [
     z.strictObject({ type: z.literal("image"), asset: imageSchema }),
-    z.strictObject({ type: z.literal("video"), asset: imageKitAssetSchema }),
+    z.strictObject({ type: z.literal("video"), asset: videoAssetSchema }),
   ]),
   cover: imageSchema.optional(),
   breakdown: z.strictObject({ before: imageSchema.optional(), after: imageSchema.optional() }).optional(),
@@ -117,6 +127,8 @@ export const portfolioProjectSchema = z.strictObject({
   updatedAt: z.date(),
 });
 
+export type VideoAsset = z.infer<typeof videoAssetSchema>;
+export type CloudinaryVideoAsset = z.infer<typeof cloudinaryVideoAssetSchema>;
 export type ImageKitAsset = z.infer<typeof imageKitAssetSchema>;
 export type PortfolioContent = z.infer<typeof portfolioContentSchema>;
 export type PortfolioProject = z.infer<typeof portfolioProjectSchema>;

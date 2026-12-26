@@ -22,10 +22,11 @@ const tabIcons = {
   contact: Contact, projects: Clapperboard,
 } satisfies Record<Tab, typeof LayoutGrid>;
 
-export function PortfolioEditor({ initialData, email, uploadConfigured }: {
+export function PortfolioEditor({ initialData, email, uploadConfigured, videoUploadConfigured }: {
   initialData: PortfolioEditorData;
   email: string;
   uploadConfigured: boolean;
+  videoUploadConfigured: boolean;
 }) {
   const [section, setSection] = useState<Tab>("hero");
   const [revision, setRevision] = useState(initialData.revision);
@@ -123,9 +124,10 @@ export function PortfolioEditor({ initialData, email, uploadConfigured }: {
             <h2 id="section-title" className="text-xl font-semibold tracking-tight">{title}</h2>
             {dirty && <span className="text-xs text-muted-foreground">Unsaved changes</span>}
           </div>
-          {!uploadConfigured && <p className="admin-notice mb-4">Add the ImageKit URL endpoint, public key and private key to enable uploads.</p>}
+          {!uploadConfigured && <p className="admin-notice mb-4">Add the ImageKit URL endpoint, public key and private key to enable image and Resume uploads.</p>}
 
-          <UploadContext.Provider value={{ enabled: uploadConfigured, busy, setBusy: setUploading }}>
+          {section === "projects" && !videoUploadConfigured && <p className="admin-notice mb-4">Set CLOUDINARY_URL to enable video uploads.</p>}
+          <UploadContext.Provider value={{ enabled: uploadConfigured, videoEnabled: videoUploadConfigured, busy, setBusy: setUploading }}>
             <fieldset className="min-w-0" disabled={busy}>
               <div hidden={section !== "projects"}>
                 <ProjectsEditor projects={projects} update={updateProjects} />

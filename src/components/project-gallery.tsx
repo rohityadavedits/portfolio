@@ -22,7 +22,7 @@ function ProjectCard({ project, lead }: { project: PublicProject; lead: boolean 
   const [open, setOpen] = useState(false);
   const player = useRef<HTMLVideoElement>(null);
   const media = project.media;
-  const preview = project.cover?.url ?? (media.type === "image" ? media.asset.url : videoThumbnail(media.asset.url));
+  const preview = project.cover?.url ?? (media.type === "image" ? media.asset.url : videoThumbnail(media.asset));
   const hasPreview = failedPreview !== preview;
   const breakdown = project.breakdown;
   const reduced = useReducedMotion();

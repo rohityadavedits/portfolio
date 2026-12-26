@@ -1,3 +1,4 @@
+import { assertCloudinaryVideoUrl } from "../cloudinary-video";
 import { ObjectId } from "mongodb";
 import { getMongoConnection } from "./mongo";
 import { portfolioCollections } from "./portfolio-collections";
@@ -23,11 +24,15 @@ export async function readPortfolioEditor() {
 }
 
 function assertDeliveryUrls({ content, projects }: PortfolioEditorData) {
+  for (const { media } of projects) {
+    if (media.type === "video" && "provider" in media.asset) assertCloudinaryVideoUrl(media.asset);
+  }
+
   const assets = [
     content.hero.background, content.resume.file, content.about.portrait,
     ...content.toolkit.items.map(({ icon }) => icon),
     ...content.contact.socialLinks.map(({ preview }) => preview),
-    ...projects.flatMap(({ media, cover, breakdown }) => [media.asset, cover, breakdown?.before, breakdown?.after]),
+    ...projects.flatMap(({ media, cover, breakdown }) => ["provider" in media.asset ? media.asset.original : media.asset, cover, breakdown?.before, breakdown?.after]),
   ].filter((asset): asset is ImageKitAsset => Boolean(asset && "fileId" in asset));
   if (assets.length === 0) return;
 

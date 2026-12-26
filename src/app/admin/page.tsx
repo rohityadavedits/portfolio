@@ -5,6 +5,7 @@ import { AdminAuthDialog } from "@/components/admin/auth-dialog";
 import { PortfolioEditor } from "@/components/admin/portfolio-editor";
 import { AdminPanel } from "@/components/admin/panel";
 import { Button } from "@/components/ui/button";
+import { cloudinaryCredentials } from "@/lib/cloudinary-video";
 import { getAdminSession } from "@/lib/auth/server";
 import { readPortfolioEditor } from "@/lib/db/portfolio-editor";
 import { portfolioImportAvailable } from "@/lib/db/portfolio-import";
@@ -38,7 +39,15 @@ async function Account({ searchParams }: PageProps<"/admin">) {
 
   const uploadConfigured = Boolean(process.env.IMAGEKIT_PRIVATE_KEY?.trim() &&
     process.env.IMAGEKIT_PUBLIC_KEY?.trim() && process.env.IMAGEKIT_URL_ENDPOINT?.trim());
-  return <PortfolioEditor initialData={data} email={session.user.email} uploadConfigured={uploadConfigured} />;
+  let videoUploadConfigured = false;
+  try {
+    cloudinaryCredentials();
+    videoUploadConfigured = true;
+  } catch {
+    // ImageKit uploads stay available if Cloudinary is not configured.
+  }
+  return <PortfolioEditor initialData={data} email={session.user.email}
+    uploadConfigured={uploadConfigured} videoUploadConfigured={videoUploadConfigured} />;
 }
 
 export default function AdminPage(props: PageProps<"/admin">) {

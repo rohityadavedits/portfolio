@@ -8,9 +8,9 @@ export const mediaRules = {
     maxMB: 20,
   },
   video: {
-    types: ["video/mp4", "video/webm", "video/quicktime", "video/x-m4v"],
-    extensions: /\.(mp4|webm|mov|m4v)$/i,
-    maxMB: 300,
+    types: ["video/mp4"],
+    extensions: /\.mp4$/i,
+    maxMB: 100,
   },
   resume: {
     types: ["application/pdf"],
@@ -18,6 +18,10 @@ export const mediaRules = {
     maxMB: 15,
   },
 };
+
+export function mediaMaxBytes(kind: MediaKind) {
+  return mediaRules[kind].maxMB * (kind === "video" ? 1_000_000 : 1024 * 1024);
+}
 
 export function mediaKind(file: Pick<File, "name" | "type">): MediaKind | undefined {
   return mediaKinds.find((kind) => {

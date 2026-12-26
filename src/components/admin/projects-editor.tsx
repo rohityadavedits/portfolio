@@ -81,12 +81,18 @@ export function ProjectsEditor({ projects, update }: { projects: EditableProject
           <TextArea label="Contribution" rows={3} value={active.contribution ?? ""} onChange={value => edit({ contribution: value || undefined })} />
           <MediaField key={`media-${selected}`} label="Project video or image" kinds={["video", "image"]}
             url={active.media?.asset.url} image={active.media?.type === "image"}
-            onUpload={(asset, kind, isVertical) => {
-              edit({
-                media: kind === "video" ? { type: "video", asset } : { type: "image", asset: { ...asset, alt: active.title } },
-                isVertical,
-              });
+            onUpload={(asset, _, isVertical) => {
+              edit({ media: { type: "image", asset: { ...asset, alt: active.title } }, isVertical });
+            }}
+            onVideoUpload={(asset, isVertical) => {
+              const previous = active.media?.type === "video" ? active.media.asset : undefined;
+              const original = previous && ("provider" in previous ? previous.original : previous);
+              edit({ media: { type: "video", asset: { ...asset, original } }, isVertical });
             }} />
+          <p className="text-xs text-muted-foreground">
+            {active.media?.type === "video" && ("provider" in active.media.asset ? "Hosted on Cloudinary. " : "Hosted on ImageKit. ")}
+            New videos upload to Cloudinary as MP4 files up to 100 MB.
+          </p>
           {active.media?.type === "image" && <TextField label="Image alt text" value={active.media.asset.alt}
             onChange={alt => {
               if (active.media?.type === "image") edit({ media: { type: "image", asset: { ...active.media.asset, alt } } });

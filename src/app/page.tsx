@@ -55,9 +55,11 @@ async function Portfolio() {
     education.isVisible ? "academia" : "",
     toolkit.isVisible ? "abilities" : "",
   ];
-  const featuredShot = projects.find(({ media }) => media.type === "video" && media.asset.filePath === "/04_ad s.mp4");
+  const featuredShot = projects.find(({ media }) => media.type === "video" &&
+    ("provider" in media.asset ? media.asset.original?.filePath : media.asset.filePath) === "/04_ad s.mp4");
+  const featuredVideo = featuredShot?.media.type === "video" ? featuredShot.media.asset : undefined;
   const useProjectFrame = hero.background?.url === portfolioImages["hero-bg.jpg"].url && featuredShot;
-  const heroImage = useProjectFrame ? videoThumbnail(featuredShot.media.asset.url) : hero.background?.url;
+  const heroImage = useProjectFrame && featuredVideo ? videoThumbnail(featuredVideo) : hero.background?.url;
   const heroMotion = hero.motion ?? "parallax";
   return (
     <ResumeDialog preview={resume.isVisible ? resume.file.url : undefined} download={resumeUrl}>
