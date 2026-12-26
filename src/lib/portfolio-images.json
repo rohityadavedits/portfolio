@@ -1,0 +1,47 @@
+{
+  "hero-bg.jpg": {
+    "fileId": "6b2f2b8fead997d09a65c12a",
+    "filePath": "/rohit-portfolio/site-images/hero-bg.jpg",
+    "url": "https://ik.imagekit.io/by3nxhx71/rohit-portfolio/site-images/hero-bg.jpg"
+  },
+  "profile.png": {
+    "fileId": "6b2f2b91ead997d09a65c8cf",
+    "filePath": "/rohit-portfolio/site-images/profile.png",
+    "url": "https://ik.imagekit.io/by3nxhx71/rohit-portfolio/site-images/profile.png"
+  },
+  "instagram-profile-preview.jpg": {
+    "fileId": "6b2f2b92ead997d09a65d861",
+    "filePath": "/rohit-portfolio/site-images/instagram-profile-preview.jpg",
+    "url": "https://ik.imagekit.io/by3nxhx71/rohit-portfolio/site-images/instagram-profile-preview.jpg"
+  },
+  "softwareicons/premiere.svg": {
+    "fileId": "6b2f2b93ead997d09a65dd1d",
+    "filePath": "/rohit-portfolio/site-images/premiere.svg",
+    "url": "https://ik.imagekit.io/by3nxhx71/rohit-portfolio/site-images/premiere.svg?ik-sanitizeSvg=true"
+  },
+  "softwareicons/after_effects.svg": {
+    "fileId": "6b2f2b95ead997d09a65e57e",
+    "filePath": "/rohit-portfolio/site-images/after_effects.svg",
+    "url": "https://ik.imagekit.io/by3nxhx71/rohit-portfolio/site-images/after_effects.svg?ik-sanitizeSvg=true"
+  },
+  "softwareicons/nuke.png": {
+    "fileId": "6b2f2b96ead997d09a65ea0d",
+    "filePath": "/rohit-portfolio/site-images/nuke.png",
+    "url": "https://ik.imagekit.io/by3nxhx71/rohit-portfolio/site-images/nuke.png"
+  },
+  "softwareicons/photoshop.svg": {
+    "fileId": "6b2f2b98ead997d09a65f196",
+    "filePath": "/rohit-portfolio/site-images/photoshop.svg",
+    "url": "https://ik.imagekit.io/by3nxhx71/rohit-portfolio/site-images/photoshop.svg?ik-sanitizeSvg=true"
+  },
+  "softwareicons/maya.svg": {
+    "fileId": "6b2f2b99ead997d09a65f58e",
+    "filePath": "/rohit-portfolio/site-images/maya.svg",
+    "url": "https://ik.imagekit.io/by3nxhx71/rohit-portfolio/site-images/maya.svg?ik-sanitizeSvg=true"
+  },
+  "softwareicons/audition.svg": {
+    "fileId": "6b2f2b9aead997d09a65fb34",
+    "filePath": "/rohit-portfolio/site-images/audition.svg",
+    "url": "https://ik.imagekit.io/by3nxhx71/rohit-portfolio/site-images/audition.svg?ik-sanitizeSvg=true"
+  }
+}
